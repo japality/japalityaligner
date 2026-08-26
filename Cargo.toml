@@ -1,0 +1,30 @@
+[package]
+name = "japality-aligner"
+version = "0.0.1"
+edition = "2021"
+license = "MIT"
+description = "JapalityAligner: memory-frugal GPU short-read aligner"
+repository = "https://github.com/japality/japalityaligner"
+authors = ["Japality Limited <info@japality.com>"]
+
+[lib]
+name = "japality_aligner"
+crate-type = ["rlib", "cdylib"]
+
+[[bin]]
+name = "japality-aligner"
+path = "src/main.rs"
+
+[features]
+default = []
+cuda = []
+vulkan = ["dep:ash", "dep:naga"]
+
+[dependencies]
+ash = { version = "0.38", optional = true }
+naga = { version = "25", optional = true, default-features = false, features = ["wgsl-in", "spv-out"] }
+
+[profile.release]
+lto = "thin"
+codegen-units = 1
+opt-level = 3
